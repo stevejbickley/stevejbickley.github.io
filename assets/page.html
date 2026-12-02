@@ -6,27 +6,44 @@
   <meta name="theme-color" content="#f7f6f2">
   <meta name="description" content="$description$">
   <meta property="og:type" content="website">
+$if(nav-home)$
+  <meta property="og:title" content="$title$">
+$else$
   <meta property="og:title" content="$title$ | Dr Steve Bickley">
+$endif$
   <meta property="og:description" content="$description$">
   <meta property="og:image" content="https://stevejbickley.github.io/assets/images/steve-bickley-1280.webp">
+$if(nav-home)$
+  <title>$title$</title>
+$else$
   <title>$title$ | Dr Steve Bickley</title>
+$endif$
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/site.js" defer></script>
 $if(nav-home)$
+  <link rel="canonical" href="https://stevejbickley.github.io/">
+  <meta property="og:url" content="https://stevejbickley.github.io/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": "https://stevejbickley.github.io/#profile",
     "url": "https://stevejbickley.github.io/",
+    "isPartOf": {"@id": "https://stevejbickley.github.io/#website"},
     "mainEntity": {
       "@type": "Person",
       "@id": "https://stevejbickley.github.io/#person",
       "name": "Steve J. Bickley",
+      "givenName": "Steve",
+      "additionalName": "J.",
+      "familyName": "Bickley",
       "honorificPrefix": "Dr",
       "alternateName": [
         "Steve Bickley",
+        "Dr Steve Bickley",
+        "Steve J Bickley",
+        "Dr Steve J Bickley",
         "Steven Bickley",
         "Steven J. Bickley"
       ],
@@ -45,16 +62,26 @@ $if(nav-home)$
     }
   }
   </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://stevejbickley.github.io/#website",
+    "url": "https://stevejbickley.github.io/",
+    "name": "Dr Steve Bickley",
+    "alternateName": "Dr Steve J. Bickley"
+  }
+  </script>
 $endif$
 </head>
 <body class="page-$page-id$">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="nav-inner container">
-      <a class="brand" href="index.html" aria-label="Dr Steve J. Bickley, home"><span class="brand-mark" aria-hidden="true">sb.</span><span>Dr Steve J. Bickley<span class="brand-subtitle">Researcher, Engineer &amp; Entrepreneur</span></span></a>
+      <a class="brand" href="./" aria-label="Dr Steve J. Bickley, home"><span class="brand-mark" aria-hidden="true">sb.</span><span>Dr Steve J. Bickley<span class="brand-subtitle">Researcher, Engineer &amp; Entrepreneur</span></span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden><span>Menu</span><span class="menu-icon" aria-hidden="true"></span></button>
       <nav id="site-navigation" class="nav-links" aria-label="Main navigation">
-        <a href="index.html"$if(nav-home)$ aria-current="page"$endif$>Home</a>
+        <a href="./"$if(nav-home)$ aria-current="page"$endif$>Home</a>
         <a href="research.html"$if(nav-research)$ aria-current="page"$endif$>Research</a>
         <a href="publications.html"$if(nav-publications)$ aria-current="page"$endif$>Publications</a>
         <a href="projects.html"$if(nav-projects)$ aria-current="page"$endif$>Projects</a>

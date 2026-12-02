@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 import re
 from metrics import load_metrics, render_metrics
-from links import normalize_site_links
+from links import SITE_URL, normalize_site_links
 
 
 def finalize_site(root: Path) -> None:
@@ -45,6 +45,16 @@ def finalize_site(root: Path) -> None:
             content = "<!doctype html>\n" + content
         content = "\n".join(line.rstrip() for line in content.splitlines()) + "\n"
         page.write_text(content, encoding="utf-8")
+
+    # Quarto lists index.html, while the homepage canonical URL is the site root.
+    sitemap = output / "sitemap.xml"
+    if sitemap.is_file():
+        content = sitemap.read_text(encoding="utf-8")
+        canonical_sitemap = content.replace(
+            f"<loc>{SITE_URL}index.html</loc>", f"<loc>{SITE_URL}</loc>"
+        )
+        if canonical_sitemap != content:
+            sitemap.write_text(canonical_sitemap, encoding="utf-8")
 
     (output / ".nojekyll").touch()
 
